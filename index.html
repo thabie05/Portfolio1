@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thabelo — Systems Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14171c;
+    --surface:#1b1f27;
+    --surface-raised:#20252e;
+    --line:#2b313c;
+    --amber:#e8a33d;
+    --amber-dim:#8a662a;
+    --cyan:#4fd1c5;
+    --text:#e7e9ed;
+    --text-muted:#8b93a1;
+    --text-faint:#5b6472;
+    --radius:3px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    background:repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.012) 0px,
+      rgba(255,255,255,0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.03em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+  .topbar{
+    position:sticky;top:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 32px;
+    background:rgba(20,23,28,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-id{
+    display:flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-muted);
+    letter-spacing:0.08em;
+  }
+  .led{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 6px 1px var(--amber);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .topbar-clock{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-muted);
+    letter-spacing:0.05em;
+  }
+
+  .hero{
+    min-height:88vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:80px 32px 60px;
+    max-width:1080px;margin:0 auto;
+    position:relative;
+  }
+  .boot-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--cyan);
+    margin-bottom:22px;
+    min-height:18px;
+    letter-spacing:0.04em;
+  }
+  .boot-line .cursor{
+    display:inline-block;width:7px;height:13px;
+    background:var(--cyan);
+    margin-left:2px;
+    animation:blink 1s step-end infinite;
+    vertical-align:middle;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero h1{
+    font-size:clamp(48px,8vw,96px);
+    font-weight:700;
+    line-height:0.95;
+    color:var(--text);
+    opacity:0;
+    animation:rise 0.7s ease forwards;
+    animation-delay:1.4s;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero-role{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:15px;
+    color:var(--text-muted);
+    margin-top:18px;
+    max-width:620px;
+    opacity:0;
+    animation:rise 0.7s ease forwards;
+    animation-delay:1.7s;
+  }
+
+  /* ----- New Button Styles ----- */
+  .hero-actions{
+    margin-top:32px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:rise 0.7s ease forwards;
+    animation-delay:2s;
+  }
+  .btn-primary{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    font-weight:600;
+    text-transform:uppercase;
+    background:var(--amber);
+    color:var(--bg);
+    padding:12px 28px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    border:1px solid var(--amber);
+    transition:background 0.25s ease, color 0.25s ease, transform 0.1s;
+    cursor:pointer;
+  }
+  .btn-primary:hover{
+    background:transparent;
+    color:var(--amber);
+    transform:scale(1.02);
+  }
+  .btn-secondary{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    font-weight:500;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    padding:12px 28px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    border:1px solid var(--line);
+    transition:border-color 0.25s ease, color 0.25s ease;
+    cursor:pointer;
+  }
+  .btn-secondary:hover{
+    border-color:var(--text);
+    color:var(--text);
+  }
+
+  .hero-scan{
+    margin-top:44px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    opacity:0;
+    animation:rise 0.7s ease forwards;
+    animation-delay:2.2s;
+  }
+  .scan-track{
+    position:relative;
+    flex:1;max-width:340px;
+    height:2px;
+    background:var(--line);
+    overflow:hidden;
+    border-radius:2px;
+  }
+  .scan-track::after{
+    content:"";
+    position:absolute;top:0;left:-40%;
+    width:40%;height:100%;
+    background:linear-gradient(90deg,transparent,var(--amber),transparent);
+    animation:scan 2.6s linear infinite;
+  }
+  @keyframes scan{0%{left:-40%;}100%{left:100%;}}
+  .hero-scan-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+  section{padding:90px 32px;max-width:1080px;margin:0 auto;}
+  .section-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:44px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;color:var(--amber);
+    letter-spacing:0.12em;
+  }
+  .section-head h2{font-size:28px;color:var(--text);}
+
+  .modules{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .module{
+    background:var(--surface);
+    padding:22px 20px;
+    transition:background 0.25s ease;
+  }
+  .module:hover{background:var(--surface-raised);}
+  .module-top{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:10px;
+  }
+  .module-status{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;color:var(--cyan);
+    letter-spacing:0.08em;
+  }
+  .module h3{font-size:15px;color:var(--text);letter-spacing:0.02em;}
+  .module p{
+    font-size:13px;color:var(--text-muted);
+    font-family:'IBM Plex Mono',monospace;
+    margin-top:6px;line-height:1.5;
+  }
+
+  .build-header{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+    gap:20px;margin-bottom:8px;
+  }
+  .build-header h3{font-size:34px;color:var(--text);}
+  .build-live{
+    display:flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--amber);letter-spacing:0.1em;
+    border:1px solid var(--amber-dim);
+    padding:5px 10px;border-radius:20px;
+  }
+  .build-desc{color:var(--text-muted);max-width:640px;margin:18px 0 36px;font-size:15px;}
+  .build-desc a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px;}
+
+  .spec-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1px;background:var(--line);border:1px solid var(--line);
+    margin-bottom:40px;
+  }
+  .spec{background:var(--surface);padding:18px 16px;}
+  .spec .k{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);letter-spacing:0.1em;text-transform:uppercase;}
+  .spec .v{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);margin-top:6px;}
+
+  .log{border-left:1px solid var(--line);padding-left:24px;}
+  .log-entry{position:relative;padding-bottom:28px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:"";position:absolute;left:-29px;top:4px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--amber);
+  }
+  .log-entry .lt{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--amber);
+    letter-spacing:0.08em;display:block;margin-bottom:4px;
+  }
+  .log-entry h4{font-size:15px;font-family:'Inter';font-weight:600;color:var(--text);margin-bottom:6px;}
+  .log-entry p{font-size:13.5px;color:var(--text-muted);max-width:600px;}
+
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .project-card{
+    background:var(--surface);
+    padding:24px 20px;
+    transition:background 0.25s ease, transform 0.15s ease;
+    cursor:pointer;
+  }
+  .project-card:hover{
+    background:var(--surface-raised);
+    transform:translateY(-2px);
+  }
+  .project-card .p-status{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;color:var(--cyan);
+    letter-spacing:0.08em;
+    display:inline-block;
+    border:1px solid var(--cyan);
+    padding:1px 8px;
+    border-radius:12px;
+    margin-bottom:10px;
+    pointer-events:none;
+  }
+  .project-card h3{
+    font-size:18px;
+    color:var(--text);
+    margin-bottom:6px;
+    pointer-events:none;
+  }
+  .project-card .p-desc{
+    font-size:13px;
+    color:var(--text-muted);
+    line-height:1.5;
+    margin-bottom:12px;
+    pointer-events:none;
+  }
+  .project-card .p-url{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--amber);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    word-break:break-all;
+    pointer-events:none;
+  }
+  .project-card .p-url:hover{color:var(--text);}
+
+  .cap-list{display:flex;flex-direction:column;}
+  .cap-row{
+    display:grid;grid-template-columns:140px 1fr;gap:24px;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .cap-row:first-child{border-top:1px solid var(--line);}
+  .cap-row .label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);
+    letter-spacing:0.1em;text-transform:uppercase;padding-top:2px;
+  }
+  .cap-row .value{color:var(--text-muted);font-size:14.5px;}
+  .cap-row .value b{color:var(--text);font-weight:600;}
+
+  .contact-panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px;
+  }
+  .prompt-line{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;
+    color:var(--text-muted);margin-bottom:14px;
+  }
+  .prompt-line .p{color:var(--cyan);}
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:22px;
+  }
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text);
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:20px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+    text-decoration:none;
+  }
+  .contact-links a:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+  }
+  /* Special style for the CV link in contact */
+  .contact-links a.cv-link{
+    border-color:var(--amber-dim);
+    color:var(--amber);
+  }
+  .contact-links a.cv-link:hover{
+    border-color:var(--amber);
+    color:var(--text);
+    background:var(--amber);
+  }
+
+  footer{
+    padding:30px 32px 50px;text-align:center;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--text-faint);letter-spacing:0.06em;
+  }
+
+  /* ----- Modal styles ----- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.3s ease, visibility 0.3s ease;
+    padding:20px;
+  }
+  .modal-overlay.active{
+    opacity:1;
+    visibility:visible;
+  }
+  .modal{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    max-width:700px;
+    width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:40px 36px;
+    transform:scale(0.95) translateY(10px);
+    transition:transform 0.3s ease;
+    position:relative;
+  }
+  .modal-overlay.active .modal{
+    transform:scale(1) translateY(0);
+  }
+  .modal-close{
+    position:absolute;
+    top:16px;
+    right:20px;
+    font-size:24px;
+    line-height:1;
+    cursor:pointer;
+    color:var(--text-muted);
+    transition:color 0.2s;
+    background:none;
+    border:none;
+    font-family:'Inter',sans-serif;
+  }
+  .modal-close:hover{color:var(--text);}
+  .modal h2{
+    font-family:'Oswald',sans-serif;
+    font-size:28px;
+    color:var(--text);
+    margin-bottom:12px;
+    padding-right:30px;
+  }
+  .modal .modal-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:0.06em;
+    margin-bottom:16px;
+  }
+  .modal .modal-desc{
+    color:var(--text-muted);
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:20px;
+  }
+  .modal .modal-tech{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:24px;
+  }
+  .modal .modal-tech span{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    background:var(--surface-raised);
+    padding:4px 12px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--text-muted);
+  }
+  .modal .modal-links{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .modal .modal-links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:8px 16px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    text-decoration:none;
+    color:var(--text);
+    transition:border-color 0.2s, color 0.2s;
+  }
+  .modal .modal-links a:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+  }
+
+  @media(max-width:640px){
+    .spec-grid{grid-template-columns:repeat(2,1fr);}
+    .cap-row{grid-template-columns:1fr;gap:6px;}
+    section{padding:60px 20px;}
+    .hero{padding:70px 20px 40px;}
+    .project-grid{grid-template-columns:1fr;}
+    .modal{padding:30px 20px;}
+    .modal h2{font-size:22px;}
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary{
+      width:100%;
+      text-align:center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-id"><span class="led"></span> TSHISHONGA THABELO // SYSTEMS DEV</div>
+  <div class="topbar-clock" id="clock">--:--:--</div>
+</div>
+
+<section class="hero">
+  <div class="boot-line" id="bootLine"><span class="cursor"></span></div>
+  <h1>TSHISHONGA THABELO<span>.</span></h1>
+  <div class="hero-role">Front-end focused full-stack developer — React interfaces, real-time data, and the occasional bridge to physical hardware.</div>
+
+  <!-- NEW: Action buttons -->
+  <div class="hero-actions">
+    <a href="Tshishonga_Thabelo_CV.pdf" download class="btn-primary">⬇ Download CV</a>
+    <a href="#contact" class="btn-secondary">Contact</a>
+  </div>
+
+  <div class="hero-scan">
+    <div class="scan-track"></div>
+    <div class="hero-scan-label">Scroll to inspect build log</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="tag">// 01</span>
+    <h2>About Me</h2>
+  </div>
+  <div style="max-width:700px;">
+    <p style="color:var(--text-muted);font-size:15px;margin-bottom:18px;">My journey into the world of technology began at a young age, sparked by my early interactions with computers during primary school. The allure of these machines, with their ability to process information and create interactive experiences, captivated my imagination.</p>
+    <p style="color:var(--text-muted);font-size:15px;margin-bottom:18px;">After completing my matriculation exams, I embarked on a self-directed path to become a front-end web developer. Driven by an unwavering passion for crafting visually appealing and user-friendly websites, I immersed myself in the intricacies of HTML, CSS, and JavaScript.</p>
+    <p style="color:var(--text-muted);font-size:15px;">Through countless hours of online tutorials, coding challenges, and personal projects, I honed my skills and built a solid foundation in web development principles. My dedication to continuous learning and a keen eye for detail have enabled me to create dynamic and responsive web interfaces. I am excited to apply my knowledge and skills to real-world projects, contributing to the development of innovative and engaging digital experiences.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="tag">// 02</span>
+    <h2>Stack Modules</h2>
+  </div>
+  <div class="modules">
+    <div class="module">
+      <div class="module-top"><h3>React + Vite</h3><span class="module-status">ONLINE</span></div>
+      <p>Component architecture, state-driven UI, fast dev/build tooling.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>Tailwind CSS v4</h3><span class="module-status">ONLINE</span></div>
+      <p>Custom-property theming, dark/light systems, utility-first layout.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>Firebase / Firestore</h3><span class="module-status">ONLINE</span></div>
+      <p>Real-time data, offline persistence, targeted document writes.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>Node.js / Express</h3><span class="module-status">ONLINE</span></div>
+      <p>Bridging web apps to native hardware and local services.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>Java (SourceAFIS)</h3><span class="module-status">ONLINE</span></div>
+      <p>Fingerprint template matching and cross-verification logic.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>Go / Wails v2</h3><span class="module-status">ONLINE</span></div>
+      <p>Packaging web UIs as lightweight native desktop applications.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>Recharts</h3><span class="module-status">ONLINE</span></div>
+      <p>Attendance analytics and reporting visualizations.</p>
+    </div>
+    <div class="module">
+      <div class="module-top"><h3>EmailJS</h3><span class="module-status">ONLINE</span></div>
+      <p>Automated report delivery direct from the client.</p>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="section-head">
+    <span class="tag">// 03</span>
+    <h2>Featured Build</h2>
+  </div>
+
+  <div class="build-header">
+    <h3>MT World Attendance</h3>
+    <div class="build-live"><span class="led" style="width:6px;height:6px;"></span> LIVE — mtworldrollcall.web.app</div>
+  </div>
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:18px;">Flagship project — full breakdown below</p>
+  <p class="build-desc">
+    An employee attendance register built for a South African workplace, from clock-in kiosk to admin dashboard.
+    Fingerprint hardware integration, offline-capable Firestore sync, and a full "industrial time clock" visual
+    identity, packaged for both web and Windows desktop. Live at
+    <a href="https://mtworldrollcall.web.app" target="_blank" rel="noopener">mtworldrollcall.web.app</a>.
+  </p>
+
+  <div class="spec-grid">
+    <div class="spec"><div class="k">Hardware</div><div class="v">DigitalPersona U.are.U 4500</div></div>
+    <div class="spec"><div class="k">Matching engine</div><div class="v">SourceAFIS via Java bridge</div></div>
+    <div class="spec"><div class="k">Enrollment</div><div class="v">2-finger · 3 scans · best-template</div></div>
+    <div class="spec"><div class="k">Desktop shell</div><div class="v">Wails v2 + Go</div></div>
+  </div>
+
+  <div class="log">
+    <div class="log-entry">
+      <span class="lt mono">DATA INTEGRITY</span>
+      <h4>Firestore write audit</h4>
+      <p>Replaced blanket <code>setDoc</code> overwrites with targeted <code>updateDoc</code> dot-path writes, closing a data-loss risk. Also fixed stale-password verification, timezone parsing, and admin override gaps.</p>
+    </div>
+    <div class="log-entry">
+      <span class="lt mono">BIOMETRICS</span>
+      <h4>Fingerprint clock-in pipeline</h4>
+      <p>Two-finger enrollment flow, a Firestore <code>fingerprints</code> collection, and template sync to a Java matcher over <code>/load-templates</code>, feeding clock events into <code>timeLogs</code>.</p>
+    </div>
+    <div class="log-entry">
+      <span class="lt mono">HARDWARE DEBUG</span>
+      <h4>DigitalPersona WebSDK stabilization</h4>
+      <p>Resolved Windows Firewall rules for <code>DPAgent.exe</code>, fixed React StrictMode double-mount SDK session drops, migrated to the <code>@digitalpersona</code> CDN packages, and trusted the self-signed cert on port 49673.</p>
+    </div>
+    <div class="log-entry">
+      <span class="lt mono">VISUAL IDENTITY</span>
+      <h4>Industrial time-clock redesign</h4>
+      <p>Graphite backgrounds, logo-blue accents, Oswald / Inter / IBM Plex Mono type system, a live analog clock on the kiosk screen, and a CSS custom-property dark/light theme.</p>
+    </div>
+    <div class="log-entry">
+      <span class="lt mono">DESKTOP PACKAGING</span>
+      <h4>Electron → Wails v2 migration</h4>
+      <p>Shipped first as Electron with a frameless title bar and bundled JRE, then migrated the desktop shell to Wails v2 with Go for a lighter native build.</p>
+    </div>
+    <div class="log-entry">
+      <span class="lt mono">OFFLINE SUPPORT</span>
+      <h4>Persistent local cache</h4>
+      <p>Firestore <code>persistentLocalCache</code> with multi-tab management, plus an <code>OfflineSyncBadge</code> reading live snapshot metadata to show sync state at a glance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="tag">// 04</span>
+    <h2>Projects</h2>
+  </div>
+
+  <div class="project-grid">
+    <div class="project-card" data-project="mtworld">
+      <span class="p-status">● LIVE</span>
+      <h3>MT World Roll Call</h3>
+      <div class="p-desc">Biometric attendance with fingerprint hardware, offline Firestore sync, and a Wails desktop shell.</div>
+      <div class="p-url">Click for details →</div>
+    </div>
+
+    <div class="project-card" data-project="expenses">
+      <span class="p-status">● LIVE</span>
+      <h3>Track My Expenses</h3>
+      <div class="p-desc">Financial tracking with dual income/expense management, Chart.js visualizations, date filtering, and dark mode — built with React + Tailwind.</div>
+      <div class="p-url">Click for details →</div>
+    </div>
+
+    <div class="project-card" data-project="credit">
+      <span class="p-status">● LIVE</span>
+      <h3>Credit App</h3>
+      <div class="p-desc">Debt management tool with Firebase authentication, real-time Firestore sync, and a clean interface for tracking credit and repayments.</div>
+      <div class="p-url">Click for details →</div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="section-head">
+    <span class="tag">// 05</span>
+    <h2>Credentials</h2>
+  </div>
+  <div class="project-grid">
+    <div class="project-card" style="cursor:default;">
+      <span class="p-status">✓ VERIFIED</span>
+      <h3>Front-End Web Development</h3>
+      <div class="p-desc">ALX Software Engineering Programme — 4-month certificate, issued 17 April 2025.</div>
+      <a class="p-url" href="https://savanna.alxafrica.com/certificates/fRX6hzGTpH" target="_blank" rel="noopener">savanna.alxafrica.com/certificates/fRX6hzGTpH</a>
+    </div>
+    <div class="project-card" style="cursor:default;">
+      <span class="p-status">✓ VERIFIED</span>
+      <h3>Legacy Responsive Web Design V8</h3>
+      <div class="p-desc">freeCodeCamp Developer Certification — ~300 hours, completed 1 February 2024.</div>
+      <a class="p-url" href="https://freecodecamp.org/certification/thabelo_tshishonga/responsive-web-design" target="_blank" rel="noopener">freecodecamp.org/certification/thabelo_tshishonga/responsive-web-design</a>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="section-head">
+    <span class="tag">// 06</span>
+    <h2>Working Style</h2>
+  </div>
+  <div class="cap-list">
+    <div class="cap-row">
+      <div class="label">Hardware</div>
+      <div class="value">Comfortable bridging <b>browser-based UI to physical devices</b> — biometric scanners, local agents, firewall and certificate configuration.</div>
+    </div>
+    <div class="cap-row">
+      <div class="label">Reliability</div>
+      <div class="value">Treats <b>data integrity as non-negotiable</b> — auditing writes, guarding against overwrite bugs, and closing edge cases before they reach production.</div>
+    </div>
+    <div class="cap-row">
+      <div class="label">Cross-platform</div>
+      <div class="value">Ships the same product as a <b>responsive web app and a native desktop build</b>, and stays alert to platform quirks like file-casing issues on Windows.</div>
+    </div>
+    <div class="cap-row">
+      <div class="label">Design</div>
+      <div class="value">Builds <b>coherent visual systems</b> — deliberate typography, theming, and motion — rather than defaulting to generic UI.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <span class="tag">// 07</span>
+    <h2>Contact</h2>
+  </div>
+  <div class="contact-panel">
+    <div class="prompt-line"><span class="p">&gt;</span> open channel --to=thabelo</div>
+    <div class="prompt-line"><span class="p">&gt;</span> awaiting input_</div>
+    <div class="contact-links">
+      <a href="mailto:thabelo.tshishonga@gmail.com">EMAIL — thabelo.tshishonga@gmail.com</a>
+      <a href="https://github.com/thabie05" target="_blank" rel="noopener">GITHUB — thabie05</a>
+      <a href="https://x.com/Thabelo_SA" target="_blank" rel="noopener">X — @Thabelo_SA</a>
+      <a href="https://linkedin.com/in/tshishonga-thabelo" target="_blank" rel="noopener">LINKEDIN — tshishonga-thabelo</a>
+      <!-- NEW: CV download link in contact section -->
+      <a href="Tshishonga_Thabelo_CV.pdf" download class="cv-link">⬇ DOWNLOAD CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>SYSTEM STATUS: ONLINE — BUILT BY TSHISHONGA THABELO</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-tech" id="modalTech"></div>
+    <div class="modal-links" id="modalLinks"></div>
+  </div>
+</div>
+
+<script>
+  // Clock
+  function tick(){
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    const ss = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Boot sequence
+  const bootText = "SYSTEM BOOT // LOADING PROFILE: TSHISHONGA_THABELO.DEV";
+  const bootEl = document.getElementById('bootLine');
+  let i = 0;
+  function typeBoot(){
+    if(i <= bootText.length){
+      bootEl.innerHTML = bootText.slice(0,i) + '<span class="cursor"></span>';
+      i++;
+      setTimeout(typeBoot, 28);
+    }
+  }
+  typeBoot();
+
+  // ----- Project data -----
+  const projectData = {
+    mtworld: {
+      title: "MT World Roll Call",
+      meta: "Biometric Attendance System • Live",
+      desc: "A full-featured employee attendance register built for a South African workplace. The system includes a clock‑in kiosk with fingerprint hardware, an admin dashboard for managing employees and viewing logs, and offline‑capable sync using Firestore. It's packaged as both a responsive web app and a native Windows desktop application using Wails v2 and Go.",
+      tech: ["React", "Firebase / Firestore", "Wails v2", "Go", "DigitalPersona SDK", "SourceAFIS", "Tailwind CSS"],
+      links: [
+        { label: "Live Demo", url: "https://mtworldrollcall.web.app" },
+        { label: "GitHub", url: "https://github.com/thabie05/mtworld-rollcall" }
+      ]
+    },
+    expenses: {
+      title: "Track My Expenses",
+      meta: "Personal Finance Tracker • Live",
+      desc: "A financial tracking application that helps users manage their income and expenses. Features include dual income/expense entries, real‑time charts with Chart.js, date filtering, and a dark mode toggle. Data is persisted locally using the browser's Local Storage, making it fully offline‑capable.",
+      tech: ["React", "Tailwind CSS", "Chart.js", "Local Storage"],
+      links: [
+        { label: "Live Demo", url: "#" },
+        { label: "GitHub", url: "https://github.com/thabie05/My_Capstone" }
+      ]
+    },
+    credit: {
+      title: "Credit App",
+      meta: "Debt Management Tool • Live",
+      desc: "A debt management application that allows users to track credit given to others and monitor repayments. Built with Firebase Authentication for secure access, real‑time Firestore sync for instant updates, and a clean, intuitive interface for adding and managing credit records.",
+      tech: ["React", "Firebase Auth", "Firestore", "Tailwind CSS"],
+      links: [
+        { label: "Live Demo", url: "#" },
+        { label: "GitHub", url: "https://github.com/thabie05/Credit_App" }
+      ]
+    }
+  };
+
+  // Modal elements
+  const modalOverlay = document.getElementById('projectModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalTech = document.getElementById('modalTech');
+  const modalLinks = document.getElementById('modalLinks');
+
+  // Open modal
+  function openModal(projectKey) {
+    const data = projectData[projectKey];
+    if (!data) return;
+
+    modalTitle.textContent = data.title;
+    modalMeta.textContent = data.meta;
+    modalDesc.textContent = data.desc;
+
+    modalTech.innerHTML = data.tech.map(t => `<span>${t}</span>`).join('');
+
+    modalLinks.innerHTML = data.links.map(link =>
+      `<a href="${link.url}" target="_blank" rel="noopener">${link.label}</a>`
+    ).join('');
+
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.project-card[data-project]').forEach(card => {
+    card.addEventListener('click', function(e) {
+      const key = this.dataset.project;
+      openModal(key);
+    });
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
