@@ -120,7 +120,6 @@
     animation-delay:1.7s;
   }
 
-  /* ----- New Button Styles ----- */
   .hero-actions{
     margin-top:32px;
     display:flex;
@@ -383,7 +382,6 @@
     border-color:var(--amber);
     color:var(--amber);
   }
-  /* Special style for the CV link in contact */
   .contact-links a.cv-link{
     border-color:var(--amber-dim);
     color:var(--amber);
@@ -400,7 +398,6 @@
     color:var(--text-faint);letter-spacing:0.06em;
   }
 
-  /* ----- Modal styles ----- */
   .modal-overlay{
     position:fixed;
     inset:0;
@@ -532,9 +529,8 @@
   <h1>TSHISHONGA THABELO<span>.</span></h1>
   <div class="hero-role">Front-end focused full-stack developer — React interfaces, real-time data, and the occasional bridge to physical hardware.</div>
 
-  <!-- NEW: Action buttons -->
   <div class="hero-actions">
-    <a href="Tshishonga_Thabelo_CV.pdf" download class="btn-primary">⬇ Download CV</a>
+    <a href="https://docs.google.com/document/d/1yb0goKE8qXVWmcOC5Sux1GKxPUc06qQ6/export?format=pdf" download="Thabelo_Tshishonga_CV.pdf" class="btn-primary">⬇ Download CV</a>
     <a href="#contact" class="btn-secondary">Contact</a>
   </div>
 
@@ -745,15 +741,13 @@
       <a href="https://github.com/thabie05" target="_blank" rel="noopener">GITHUB — thabie05</a>
       <a href="https://x.com/Thabelo_SA" target="_blank" rel="noopener">X — @Thabelo_SA</a>
       <a href="https://linkedin.com/in/tshishonga-thabelo" target="_blank" rel="noopener">LINKEDIN — tshishonga-thabelo</a>
-      <!-- NEW: CV download link in contact section -->
-      <a href="Tshishonga_Thabelo_CV.pdf" download class="cv-link">⬇ DOWNLOAD CV</a>
+      <a href="https://docs.google.com/document/d/1yb0goKE8qXVWmcOC5Sux1GKxPUc06qQ6/export?format=pdf" download="Thabelo_Tshishonga_CV.pdf" class="cv-link">⬇ DOWNLOAD CV</a>
     </div>
   </div>
 </section>
 
 <footer>SYSTEM STATUS: ONLINE — BUILT BY TSHISHONGA THABELO</footer>
 
-<!-- Modal -->
 <div class="modal-overlay" id="projectModal">
   <div class="modal">
     <button class="modal-close" id="modalClose">&times;</button>
@@ -766,7 +760,6 @@
 </div>
 
 <script>
-  // Clock
   function tick(){
     const now = new Date();
     const hh = String(now.getHours()).padStart(2,'0');
@@ -777,7 +770,6 @@
   tick();
   setInterval(tick, 1000);
 
-  // Boot sequence
   const bootText = "SYSTEM BOOT // LOADING PROFILE: TSHISHONGA_THABELO.DEV";
   const bootEl = document.getElementById('bootLine');
   let i = 0;
@@ -790,7 +782,6 @@
   }
   typeBoot();
 
-  // ----- Project data -----
   const projectData = {
     mtworld: {
       title: "MT World Roll Call",
@@ -824,7 +815,6 @@
     }
   };
 
-  // Modal elements
   const modalOverlay = document.getElementById('projectModal');
   const modalClose = document.getElementById('modalClose');
   const modalTitle = document.getElementById('modalTitle');
@@ -833,7 +823,6 @@
   const modalTech = document.getElementById('modalTech');
   const modalLinks = document.getElementById('modalLinks');
 
-  // Open modal
   function openModal(projectKey) {
     const data = projectData[projectKey];
     if (!data) return;
